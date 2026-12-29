@@ -1,8 +1,9 @@
-
-from flask import Flask, render_template, request, jsonify
+import os
+from flask import Flask, jsonify, render_template, request
 from services.analyzer import analyze_request
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 
 
 @app.route("/")
@@ -12,36 +13,32 @@ def home():
 
 @app.route("/health")
 def health():
-    return {
-        "status": "success",
-        "message": "BriefReady API is working"
-    }
+    return jsonify(status="success", message="BriefReady API is working")
 
 
 @app.route("/api/analyze", methods=["POST"])
 def analyze():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="Send a valid JSON object."), 400
 
-    data = request.get_json()
+    project_request = data.get("project_request")
+    if not isinstance(project_request, str):
+        return jsonify(error="Project request must be text."), 400
 
-    if not data or "project_request" not in data:
-        return jsonify({
-            "error": "Project request is required"
-        }), 400
-
-    project_request = data["project_request"].strip()
-
+    project_request = project_request.strip()
     if len(project_request) < 20:
-        return jsonify({
-            "error": "Please enter at least 20 characters"
-        }), 400
+        return jsonify(error="Please enter at least 20 characters."), 400
+    if len(project_request) > 10000:
+        return jsonify(error="Please keep the request under 10,000 characters."), 400
 
-    result = analyze_request(project_request)
+    return jsonify(status="success", analysis=analyze_request(project_request))
 
-    return jsonify({
-        "status": "success",
-        "analysis": result
-    })
+
+@app.errorhandler(413)
+def request_too_large(_error):
+    return jsonify(error="Request is too large. Maximum size is 32 KB."), 413
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
