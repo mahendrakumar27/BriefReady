@@ -1,0 +1,144 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: auto;
+}
+
+.header {
+    background: #172554;
+    color: white;
+    padding: 35px 0;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 36px;
+}
+
+.header h1 span {
+    color: #60a5fa;
+}
+
+.header p {
+    color: #cbd5e1;
+    margin-top: 8px;
+}
+
+.input-section {
+    background: white;
+    margin: 35px 0;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.input-section h2 {
+    margin-bottom: 10px;
+}
+
+.input-section p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 160px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    margin-top: 15px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.results-heading {
+    margin-bottom: 20px;
+}
+
+.result-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.result-card h3 {
+    color: #1d4ed8;
+    margin-bottom: 12px;
+}
+
+.result-card ul {
+    padding-left: 22px;
+}
+
+.result-card li {
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    .input-section {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

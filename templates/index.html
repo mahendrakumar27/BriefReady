@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BriefReady | Project Brief Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>BriefReady<span>.</span></h1>
+            <p>Turn vague ideas into clear project requirements.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="input-section">
+
+            <h2>Describe Your Project</h2>
+
+            <p>
+                Paste your client's project request below.
+                BriefReady will identify requirements that need clarification.
+            </p>
+
+            <textarea
+                id="projectRequest"
+                placeholder="Example: I want an e-commerce website..."
+            ></textarea>
+
+            <button id="analyzeBtn">
+                Analyze Requirements →
+            </button>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <section id="results" style="display: none;">
+
+            <h2 class="results-heading">Analysis Results</h2>
+
+            <div class="result-card">
+                <h3>Confirmed Requirements</h3>
+                <ul id="confirmedList"></ul>
+            </div>
+
+            <div class="result-card">
+                <h3>Unclear Requirements</h3>
+                <ul id="unclearList"></ul>
+            </div>
+
+            <div class="result-card">
+                <h3>Missing Information</h3>
+                <ul id="missingList"></ul>
+            </div>
+
+            <div class="result-card">
+                <h3>Deliverables Checklist</h3>
+                <ul id="checklistList"></ul>
+            </div>
+
+            <div class="result-card">
+                <h3>Questions for Client</h3>
+                <ul id="questionsList"></ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>BriefReady © 2026 | CLARITYX</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
